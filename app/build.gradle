@@ -1,0 +1,96 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Load signing credentials from keystore/keystore.properties
+def keystorePropsFile = rootProject.file("keystore/keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    namespace 'com.quicknotes.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.quicknotes.app"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile     file(keystoreProps['storeFile'])
+            storePassword keystoreProps['storePassword']
+            keyAlias      keystoreProps['keyAlias']
+            keyPassword   keystoreProps['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig   signingConfigs.release
+            minifyEnabled   false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "QuickNotes-v${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.core:core:1.12.0'
+
+
+}
+
+// After every release build, copy the signed APK into keystore/ and G:\My Drive\Cryptex
+tasks.whenTaskAdded { task ->
+    if (task.name == 'assembleRelease') {
+        task.doLast {
+            def apk = fileTree("${buildDir}/outputs/apk/release").matching {
+                include '*.apk'
+            }.singleFile
+
+            // Copy to local keystore folder
+            copy {
+                from apk
+                into rootProject.file("keystore")
+            }
+            println "✔ APK copied → keystore/${apk.name}"
+
+            // Copy to Google Drive backup
+            def driveDir = new File("G:\\My Drive\\QuickNotes")
+            if (driveDir.exists()) {
+                copy {
+                    from apk
+                    into driveDir
+                }
+                println "✔ APK copied → G:\\My Drive\\QuickNotes\\${apk.name}"
+            } else {
+                println "⚠ G:\\My Drive\\QuickNotes not found — skipping Drive copy"
+            }
+        }
+    }
+}

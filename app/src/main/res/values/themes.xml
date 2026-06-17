@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main app theme — warm amber/yellow palette -->
+    <style name="Theme.QuickNotes" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/amber</item>
+        <item name="colorPrimaryVariant">@color/amber_dark</item>
+        <item name="colorOnPrimary">@color/text_brown</item>
+        <item name="colorSecondary">@color/amber_dark</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@color/amber_dark</item>
+    </style>
+
+    <!--
+        Overlay theme for QuickNoteActivity.
+        windowIsTranslucent=true → activity floats over home screen.
+        windowAnimationStyle=@null → appears/disappears instantly (no slide/fade).
+    -->
+    <style name="Theme.QuickNotes.Overlay" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <!-- Keep status bar visible with app colour — no longer transparent -->
+        <item name="android:statusBarColor">@color/amber_dark</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+</resources>

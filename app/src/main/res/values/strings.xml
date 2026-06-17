@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickNotes</string>
+    <string name="widget_description">Tap to write instantly — no friction</string>
+    <string name="widget_icon_description">Quick tap icon — opens note editor instantly</string>
+</resources>

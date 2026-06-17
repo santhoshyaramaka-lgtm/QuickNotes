@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lightning bolt — no background, used inside the 1×1 icon widget -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:fillColor="#3A2800"
+        android:pathData="M65,20 L40,58 L56,58 L43,88 L72,48 L55,48 Z"/>
+</vector>

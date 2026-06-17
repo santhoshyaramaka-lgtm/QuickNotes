@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amber">#FFD54F</color>
+    <color name="amber_dark">#F9A825</color>
+    <color name="note_warm">#FFFDE8</color>
+    <color name="text_brown">#3A2800</color>
+    <color name="text_dark">#222222</color>
+    <color name="text_hint">#BBBBBB</color>
+    <color name="white">#FFFFFF</color>
+    <color name="app_bg">#FFFFFF</color>
+</resources>

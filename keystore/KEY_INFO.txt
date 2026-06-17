@@ -1,0 +1,21 @@
+QuickNotes — Release Keystore Info
+=====================================
+Generated   : June 17, 2026
+File        : quicknotes-release.jks
+Alias       : QuickNotes
+Algorithm   : RSA 2048 / SHA256withRSA
+Valid from  : Wed Jun 17 2026
+Valid until : Thu Jun 04 2076  (50 years)
+Owner       : CN=Santhosh, OU=QuickNotes, O=QuickNotes, C=IN
+Serial      : 1e74a65ec2a158b3
+
+Certificate Fingerprint (SHA-256):
+  1C:B5:5A:B9:4D:11:44:A3:9C:3E:67:E5:D0:A9:25:ED:
+  E4:54:70:EE:2C:A8:17:FE:1F:08:40:55:8F:8A:0F:7A
+
+IMPORTANT
+---------
+- Keep quicknotes-release.jks and the password in a safe place.
+- Losing this keystore means you cannot publish updates to the Play Store.
+- Never commit the JKS file or keystore.properties to version control.
+- Backup this entire folder to a secure location (cloud drive, password manager, etc).

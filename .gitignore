@@ -1,0 +1,14 @@
+# Build outputs
+build/
+app/build/
+
+# Local config
+local.properties
+keystore.properties
+
+# keystore/ folder is fully tracked (KEY_INFO.txt, .jks, .apk, keystore.properties)
+
+# IDE
+.idea/
+*.iml
+.gradle/
